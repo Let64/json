@@ -1,15 +1,14 @@
 import express from "express";
 
-
 import {
     lerMensagens,
     salvarMensagens
 } from "./store.js";
 
-
 const app = express();
 const PORTA = 3000;
 
+// EXERCÍCIO 3.2 - ROTA GET /mensagens
 app.get("/mensagens", async (req, res) => {
     try {
         const mensagens = await lerMensagens();
@@ -21,6 +20,7 @@ app.get("/mensagens", async (req, res) => {
     }
 });
 
+// ROTA DE TESTE - /exemplo-salvar
 app.get("/exemplo-salvar", async (req, res) => {
     try {
         const lista = await lerMensagens();
@@ -42,4 +42,5 @@ app.get("/exemplo-salvar", async (req, res) => {
 });
 
 app.listen(PORTA, () => {
-    console.log(`Servidor rodando em http://localhost:${PORTA}`)});
+    console.log(`Servidor rodando em http://localhost:${PORTA}`);
+});

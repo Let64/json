@@ -1,11 +1,9 @@
+// STORE.JS - CAMADA DE ARMAZENAMENTO
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 
-// Caminho do arquivo
 const ARQUIVO = new URL("./data/mensagens.json", import.meta.url);
 
-
 export async function lerMensagens() {
-
     try {
         const dados = JSON.parse(
             await readFile(ARQUIVO, "utf8")
@@ -22,8 +20,9 @@ export async function lerMensagens() {
     }
 }
 
-
+// FUNÇÃO PARA SALVAR AS MENSAGENS
 export async function salvarMensagens(mensagens) {
+
     await mkdir(new URL("./data/", import.meta.url), {
         recursive: true
     });
