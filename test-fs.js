@@ -1,5 +1,7 @@
+// IMPORTANDO AS FUNÇÕES
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 
+// EXERCÍCIO 2.1 - SALVANDO HISTÓRICO
 async function salvarHistorico() {
     const lista = [
         {
@@ -28,6 +30,7 @@ async function salvarHistorico() {
     console.log("Histórico salvo com sucesso!");
 }
 
+// EXERCÍCIO 2.2 - LEITURA SEGURA
 async function lerDadosSeguros(nomeArquivo) {
     try {
         const conteudo = await readFile(nomeArquivo, "utf8");
@@ -41,6 +44,7 @@ async function lerDadosSeguros(nomeArquivo) {
     }
 }
 
+// EXECUTANDO OS TESTES
 async function executarTestes() {
     await salvarHistorico();
     const dados = await lerDadosSeguros(
